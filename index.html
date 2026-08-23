@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Functions Exercise Dashboard By Adeeb Ali</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #38bdf8;
+            --accent-hover: #0284c7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --success-color: #4ade80;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 2rem;
+            line-height: 1.5;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        header h1 {
+            color: var(--accent-color);
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .level-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .level-title {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            color: var(--text-main);
+            font-family: monospace;
+        }
+
+        .inputs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        input {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.4rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            flex: 1;
+            min-width: 70px;
+        }
+
+        input:focus {
+            outline: 1px solid var(--accent-color);
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: #000;
+            font-weight: 600;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 0.85rem;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+            color: #fff;
+        }
+
+        .output {
+            background-color: #090d16;
+            color: var(--success-color);
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            min-height: 32px;
+            word-break: break-all;
+            display: flex;
+            align-items: center;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>JS Functions Playground</h1>
+        <p>Interactive dashboard executing JavaScript Function Solutions (Levels 1 to Bonus)</p>
+    </header>
+
+    <div class="container">
+        <!-- LEVEL 1 -->
+        <div class="level-section">
+            <h2 class="level-title">Level 1 — Very Basic Functions</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>sayHello()</h3>
+                    <button onclick="runSayHello()">Run Function</button>
+                    <div class="output" id="out-sayHello">Result will appear here...</div>
+                </div>
+
+                <div class="card">
+                    <h3>showName(name)</h3>
+                    <div class="inputs"><input type="text" id="in-name" placeholder="Name"></div>
+                    <button onclick="runShowName()">Run Function</button>
+                    <div class="output" id="out-showName">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>add(a, b)</h3>
+                    <div class="inputs">
+                        <input type="number" id="in-add-a" placeholder="a">
+                        <input type="number" id="in-add-b" placeholder="b">
+                    </div>
+                    <button onclick="runAdd()">Run Function</button>
+                    <div class="output" id="out-add">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>subtract(a, b)</h3>
+                    <div class="inputs">
+                        <input type="number" id="in-sub-a" placeholder="a">
+                        <input type="number" id="in-sub-b" placeholder="b">
+                    </div>
+                    <button onclick="runSubtract()">Run Function</button>
+                    <div class="output" id="out-subtract">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>multiply(a, b)</h3>
+                    <div class="inputs">
+                        <input type="number" id="in-mul-a" placeholder="a">
+                        <input type="number" id="in-mul-b" placeholder="b">
+                    </div>
+                    <button onclick="runMultiply()">Run Function</button>
+                    <div class="output" id="out-multiply">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>square(num)</h3>
+                    <div class="inputs"><input type="number" id="in-square" placeholder="num"></div>
+                    <button onclick="runSquare()">Run Function</button>
+                    <div class="output" id="out-square">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>cube(num)</h3>
+                    <div class="inputs"><input type="number" id="in-cube" placeholder="num"></div>
+                    <button onclick="runCube()">Run Function</button>
+                    <div class="output" id="out-cube">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>getFullName(firstName, lastName)</h3>
+                    <div class="inputs">
+                        <input type="text" id="in-fname" placeholder="First">
+                        <input type="text" id="in-lname" placeholder="Last">
+                    </div>
+                    <button onclick="runGetFullName()">Run Function</button>
+                    <div class="output" id="out-fullName">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEVEL 2 -->
+        <div class="level-section">
+            <h2 class="level-title">Level 2 — Functions + Conditions</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>isEven(num)</h3>
+                    <div class="inputs"><input type="number" id="in-isEven" placeholder="num"></div>
+                    <button onclick="runIsEven()">Run Function</button>
+                    <div class="output" id="out-isEven">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>isPositive(num)</h3>
+                    <div class="inputs"><input type="number" id="in-isPos" placeholder="num"></div>
+                    <button onclick="runIsPositive()">Run Function</button>
+                    <div class="output" id="out-isPos">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>findGreater(a, b)</h3>
+                    <div class="inputs">
+                        <input type="number" id="in-fg-a" placeholder="a">
+                        <input type="number" id="in-fg-b" placeholder="b">
+                    </div>
+                    <button onclick="runFindGreater()">Run Function</button>
+                    <div class="output" id="out-findGreater">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>canVote(age)</h3>
+                    <div class="inputs"><input type="number" id="in-age" placeholder="age"></div>
+                    <button onclick="runCanVote()">Run Function</button>
+                    <div class="output" id="out-canVote">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>checkNumber(num)</h3>
+                    <div class="inputs"><input type="number" id="in-checkNum" placeholder="num"></div>
+                    <button onclick="runCheckNumber()">Run Function</button>
+                    <div class="output" id="out-checkNum">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>getGrade(marks)</h3>
+                    <div class="inputs"><input type="number" id="in-marks" placeholder="marks"></div>
+                    <button onclick="runGetGrade()">Run Function</button>
+                    <div class="output" id="out-getGrade">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>isDivisibleBy5(num)</h3>
+                    <div class="inputs"><input type="number" id="in-div5" placeholder="num"></div>
+                    <button onclick="runIsDivisibleBy5()">Run Function</button>
+                    <div class="output" id="out-div5">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEVEL 3 -->
+        <div class="level-section">
+            <h2 class="level-title">Level 3 — Functions + Strings</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>getLength(str)</h3>
+                    <div class="inputs"><input type="text" id="in-len" placeholder="string"></div>
+                    <button onclick="runGetLength()">Run Function</button>
+                    <div class="output" id="out-getLength">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>toUpperCase(str)</h3>
+                    <div class="inputs"><input type="text" id="in-upper" placeholder="string"></div>
+                    <button onclick="runToUpperCase()">Run Function</button>
+                    <div class="output" id="out-upper">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>getFirstCharacter(str)</h3>
+                    <div class="inputs"><input type="text" id="in-firstChar" placeholder="string"></div>
+                    <button onclick="runGetFirstChar()">Run Function</button>
+                    <div class="output" id="out-firstChar">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>getLastCharacter(str)</h3>
+                    <div class="inputs"><input type="text" id="in-lastChar" placeholder="string"></div>
+                    <button onclick="runGetLastChar()">Run Function</button>
+                    <div class="output" id="out-lastChar">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>isLongWord(word)</h3>
+                    <div class="inputs"><input type="text" id="in-longWord" placeholder="word"></div>
+                    <button onclick="runIsLongWord()">Run Function</button>
+                    <div class="output" id="out-longWord">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEVEL 4 -->
+        <div class="level-section">
+            <h2 class="level-title">Level 4 — Small Problem Solving</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>calculateDiscount(price, discount)</h3>
+                    <div class="inputs">
+                        <input type="number" id="in-disc-price" placeholder="price">
+                        <input type="number" id="in-disc-pct" placeholder="disc %">
+                    </div>
+                    <button onclick="runCalculateDiscount()">Run Function</button>
+                    <div class="output" id="out-calcDiscount">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>calculateAge(birthYear, currentYear)</h3>
+                    <div class="inputs">
+                        <input type="number" id="in-birth" placeholder="birth year">
+                        <input type="number" id="in-current" placeholder="current year">
+                    </div>
+                    <button onclick="runCalculateAge()">Run Function</button>
+                    <div class="output" id="out-calcAge">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>convertToMinutes(hours)</h3>
+                    <div class="inputs"><input type="number" id="in-hours" placeholder="hours"></div>
+                    <button onclick="runConvertToMinutes()">Run Function</button>
+                    <div class="output" id="out-toMinutes">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>getLargest(a, b, c)</h3>
+                    <div class="inputs">
+                        <input type="number" id="in-l-a" placeholder="a">
+                        <input type="number" id="in-l-b" placeholder="b">
+                        <input type="number" id="in-l-c" placeholder="c">
+                    </div>
+                    <button onclick="runGetLargest()">Run Function</button>
+                    <div class="output" id="out-getLargest">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>calculator(a, b, operator)</h3>
+                    <div class="inputs">
+                        <input type="number" id="in-calc-a" placeholder="a">
+                        <input type="number" id="in-calc-b" placeholder="b">
+                        <input type="text" id="in-calc-op" placeholder="+, -, *, /">
+                    </div>
+                    <button onclick="runCalculator()">Run Function</button>
+                    <div class="output" id="out-calculator">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BONUS CHALLENGES -->
+        <div class="level-section">
+            <h2 class="level-title">Bonus Challenges</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>countCharacters(str) [No .length]</h3>
+                    <div class="inputs"><input type="text" id="in-cnt-chars" placeholder="string"></div>
+                    <button onclick="runCountCharacters()">Run Function</button>
+                    <div class="output" id="out-countChars">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>reverseString(str)</h3>
+                    <div class="inputs"><input type="text" id="in-rev-str" placeholder="string"></div>
+                    <button onclick="runReverseString()">Run Function</button>
+                    <div class="output" id="out-reverseStr">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>countVowels(str)</h3>
+                    <div class="inputs"><input type="text" id="in-vowels" placeholder="string"></div>
+                    <button onclick="runCountVowels()">Run Function</button>
+                    <div class="output" id="out-countVowels">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>factorial(num)</h3>
+                    <div class="inputs"><input type="number" id="in-fact" placeholder="num"></div>
+                    <button onclick="runFactorial()">Run Function</button>
+                    <div class="output" id="out-factorial">-</div>
+                </div>
+
+                <div class="card">
+                    <h3>isPalindrome(word)</h3>
+                    <div class="inputs"><input type="text" id="in-pal" placeholder="word"></div>
+                    <button onclick="runIsPalindrome()">Run Function</button>
+                    <div class="output" id="out-isPalindrome">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // LEVEL 1 FUNCTIONS
+        // ==========================================
+        function sayHello() {
+            console.log("Hello World");
+            return "Hello World";
+        }
+
+        function showName(name) {
+            console.log(name);
+            return name;
+        }
+
+        function add(a, b) {
+            return Number(a) + Number(b);
+        }
+
+        function subtract(a, b) {
+            return Number(a) - Number(b);
+        }
+
+        function multiply(a, b) {
+            return Number(a) * Number(b);
+        }
+
+        function square(num) {
+            return Number(num) * Number(num);
+        }
+
+        function cube(num) {
+            return Number(num) ** 3;
+        }
+
+        function getFullName(firstName, lastName) {
+            return firstName + " " + lastName;
+        }
+
+        // ==========================================
+        // LEVEL 2 FUNCTIONS
+        // ==========================================
+        function isEven(num) {
+            return Number(num) % 2 === 0;
+        }
+
+        function isPositive(num) {
+            let n = Number(num);
+            if (n > 0) return "Positive";
+            if (n < 0) return "Negative";
+            return "Zero";
+        }
+
+        function findGreater(a, b) {
+            let numA = Number(a);
+            let numB = Number(b);
+            if (numA > numB) return numA;
+            return numB;
+        }
+
+        function canVote(age) {
+            if (Number(age) >= 18) {
+                return "Eligible";
+            } else {
+                return "Not Eligible";
+            }
+        }
+
+        function checkNumber(num) {
+            if (Number(num) % 2 === 0) {
+                return "Even";
+            } else {
+                return "Odd";
+            }
+        }
+
+        function getGrade(marks) {
+            let m = Number(marks);
+            if (m >= 80) return "A";
+            if (m >= 70) return "B";
+            if (m >= 60) return "C";
+            if (m >= 50) return "D";
+            return "Fail";
+        }
+
+        function isDivisibleBy5(num) {
+            return Number(num) % 5 === 0;
+        }
+
+        // ==========================================
+        // LEVEL 3 FUNCTIONS
+        // ==========================================
+        function getLength(str) {
+            return str.length;
+        }
+
+        function toUpperCase(str) {
+            return str.toUpperCase();
+        }
+
+        function getFirstCharacter(str) {
+            return str.charAt(0);
+        }
+
+        function getLastCharacter(str) {
+            return str.charAt(str.length - 1);
+        }
+
+        function isLongWord(word) {
+            return word.length > 5;
+        }
+
+        // ==========================================
+        // LEVEL 4 FUNCTIONS
+        // ==========================================
+        function calculateDiscount(price, discount) {
+            let p = Number(price);
+            let d = Number(discount);
+            return p - (p * (d / 100));
+        }
+
+        function calculateAge(birthYear, currentYear) {
+            return Number(currentYear) - Number(birthYear);
+        }
+
+        function convertToMinutes(hours) {
+            return Number(hours) * 60;
+        }
+
+        function getLargest(a, b, c) {
+            let n1 = Number(a), n2 = Number(b), n3 = Number(c);
+            if (n1 >= n2 && n1 >= n3) return n1;
+            if (n2 >= n1 && n2 >= n3) return n2;
+            return n3;
+        }
+
+        function calculator(a, b, operator) {
+            let n1 = Number(a);
+            let n2 = Number(b);
+            switch (operator.trim()) {
+                case "+": return n1 + n2;
+                case "-": return n1 - n2;
+                case "*": return n1 * n2;
+                case "/": return n2 !== 0 ? n1 / n2 : "Cannot divide by 0";
+                default: return "Invalid Operator";
+            }
+        }
+
+        // ==========================================
+        // BONUS CHALLENGES
+        // ==========================================
+        function countCharacters(str) {
+            let count = 0;
+            for (let char of str) {
+                count++;
+            }
+            return count;
+        }
+
+        function reverseString(str) {
+            let reversed = "";
+            for (let i = str.length - 1; i >= 0; i--) {
+                reversed += str[i];
+            }
+            return reversed;
+        }
+
+        function countVowels(str) {
+            let count = 0;
+            let vowels = "aeiouAEIOU";
+            for (let char of str) {
+                if (vowels.includes(char)) {
+                    count++;
+                }
+            }
+            return count;
+        }
+
+        function factorial(num) {
+            let n = Number(num);
+            if (n < 0) return "Invalid input";
+            let result = 1;
+            for (let i = 1; i <= n; i++) {
+                result *= i;
+            }
+            return result;
+        }
+
+        function isPalindrome(word) {
+            let cleanStr = word.toLowerCase();
+            let reversed = "";
+            for (let i = cleanStr.length - 1; i >= 0; i--) {
+                reversed += cleanStr[i];
+            }
+            return cleanStr === reversed;
+        }
+
+        // ==========================================
+        // UI HANDLERS
+        // ==========================================
+        function runSayHello() {
+            document.getElementById("out-sayHello").innerText = sayHello();
+        }
+
+        function runShowName() {
+            let val = document.getElementById("in-name").value;
+            document.getElementById("out-showName").innerText = showName(val);
+        }
+
+        function runAdd() {
+            let a = document.getElementById("in-add-a").value;
+            let b = document.getElementById("in-add-b").value;
+            document.getElementById("out-add").innerText = add(a, b);
+        }
+
+        function runSubtract() {
+            let a = document.getElementById("in-sub-a").value;
+            let b = document.getElementById("in-sub-b").value;
+            document.getElementById("out-subtract").innerText = subtract(a, b);
+        }
+
+        function runMultiply() {
+            let a = document.getElementById("in-mul-a").value;
+            let b = document.getElementById("in-mul-b").value;
+            document.getElementById("out-multiply").innerText = multiply(a, b);
+        }
+
+        function runSquare() {
+            let num = document.getElementById("in-square").value;
+            document.getElementById("out-square").innerText = square(num);
+        }
+
+        function runCube() {
+            let num = document.getElementById("in-cube").value;
+            document.getElementById("out-cube").innerText = cube(num);
+        }
+
+        function runGetFullName() {
+            let f = document.getElementById("in-fname").value;
+            let l = document.getElementById("in-lname").value;
+            document.getElementById("out-fullName").innerText = getFullName(f, l);
+        }
+
+        function runIsEven() {
+            let num = document.getElementById("in-isEven").value;
+            document.getElementById("out-isEven").innerText = isEven(num);
+        }
+
+        function runIsPositive() {
+            let num = document.getElementById("in-isPos").value;
+            document.getElementById("out-isPos").innerText = isPositive(num);
+        }
+
+        function runFindGreater() {
+            let a = document.getElementById("in-fg-a").value;
+            let b = document.getElementById("in-fg-b").value;
+            document.getElementById("out-findGreater").innerText = findGreater(a, b);
+        }
+
+        function runCanVote() {
+            let age = document.getElementById("in-age").value;
+            document.getElementById("out-canVote").innerText = canVote(age);
+        }
+
+        function runCheckNumber() {
+            let num = document.getElementById("in-checkNum").value;
+            document.getElementById("out-checkNum").innerText = checkNumber(num);
+        }
+
+        function runGetGrade() {
+            let marks = document.getElementById("in-marks").value;
+            document.getElementById("out-getGrade").innerText = getGrade(marks);
+        }
+
+        function runIsDivisibleBy5() {
+            let num = document.getElementById("in-div5").value;
+            document.getElementById("out-div5").innerText = isDivisibleBy5(num);
+        }
+
+        function runGetLength() {
+            let str = document.getElementById("in-len").value;
+            document.getElementById("out-getLength").innerText = getLength(str);
+        }
+
+        function runToUpperCase() {
+            let str = document.getElementById("in-upper").value;
+            document.getElementById("out-upper").innerText = toUpperCase(str);
+        }
+
+        function runGetFirstChar() {
+            let str = document.getElementById("in-firstChar").value;
+            document.getElementById("out-firstChar").innerText = getFirstCharacter(str);
+        }
+
+        function runGetLastChar() {
+            let str = document.getElementById("in-lastChar").value;
+            document.getElementById("out-lastChar").innerText = getLastCharacter(str);
+        }
+
+        function runIsLongWord() {
+            let word = document.getElementById("in-longWord").value;
+            document.getElementById("out-longWord").innerText = isLongWord(word);
+        }
+
+        function runCalculateDiscount() {
+            let price = document.getElementById("in-disc-price").value;
+            let disc = document.getElementById("in-disc-pct").value;
+            document.getElementById("out-calcDiscount").innerText = calculateDiscount(price, disc);
+        }
+
+        function runCalculateAge() {
+            let birth = document.getElementById("in-birth").value;
+            let curr = document.getElementById("in-current").value;
+            document.getElementById("out-calcAge").innerText = calculateAge(birth, curr);
+        }
+
+        function runConvertToMinutes() {
+            let h = document.getElementById("in-hours").value;
+            document.getElementById("out-toMinutes").innerText = convertToMinutes(h);
+        }
+
+        function runGetLargest() {
+            let a = document.getElementById("in-l-a").value;
+            let b = document.getElementById("in-l-b").value;
+            let c = document.getElementById("in-l-c").value;
+            document.getElementById("out-getLargest").innerText = getLargest(a, b, c);
+        }
+
+        function runCalculator() {
+            let a = document.getElementById("in-calc-a").value;
+            let b = document.getElementById("in-calc-b").value;
+            let op = document.getElementById("in-calc-op").value;
+            document.getElementById("out-calculator").innerText = calculator(a, b, op);
+        }
+
+        function runCountCharacters() {
+            let str = document.getElementById("in-cnt-chars").value;
+            document.getElementById("out-countChars").innerText = countCharacters(str);
+        }
+
+        function runReverseString() {
+            let str = document.getElementById("in-rev-str").value;
+            document.getElementById("out-reverseStr").innerText = reverseString(str);
+        }
+
+        function runCountVowels() {
+            let str = document.getElementById("in-vowels").value;
+            document.getElementById("out-countVowels").innerText = countVowels(str);
+        }
+
+        function runFactorial() {
+            let num = document.getElementById("in-fact").value;
+            document.getElementById("out-factorial").innerText = factorial(num);
+        }
+
+        function runIsPalindrome() {
+            let word = document.getElementById("in-pal").value;
+            document.getElementById("out-isPalindrome").innerText = isPalindrome(word);
+        }
+    </script>
+</body>
+</html>
